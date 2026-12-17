@@ -1,0 +1,10 @@
+digraph {
+ graph [bgcolor=white,pad=.12]
+ node [shape=plain,fontname="DejaVu Sans",fontsize=12]
+ block [label=<
+ <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+ <TR><TD COLSPAN="4"><B>Данные, проверяемые HMAC</B></TD><TD ROWSPAN="3">Тег<BR/>32 байта</TD></TR>
+ <TR><TD COLSPAN="3">Заголовок: 48 байт</TD><TD ROWSPAN="2">CBC + PKCS#7<BR/>16m байт</TD></TR>
+ <TR><TD>CSTG и параметры<BR/>8 байт</TD><TD>Соль и IV<BR/>32 байта</TD><TD>Длина n<BR/>8 байт, LE</TD></TR>
+ </TABLE>>]
+}

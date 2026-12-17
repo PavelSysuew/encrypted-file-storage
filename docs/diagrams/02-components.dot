@@ -1,0 +1,31 @@
+digraph {
+  graph [rankdir=TB, bgcolor=white, pad=.12]
+  node [shape=box, fontname="DejaVu Sans", fontsize=12]
+  edge [fontname="DejaVu Sans", fontsize=10]
+  subgraph cluster_client {
+    graph [label="Клиент", fontname="DejaVu Sans", fontsize=13]
+    menu [label="Menu\nВыбор действия и локальные файлы"]
+    network [label="HttpsClient\nКорутина Asio"]
+    file [label="encrypt_file / decrypt_file\nCBC, HKDF и HMAC"]
+    cipher [label="SymmetricCipher\nКонтракт одного блока"]
+    rc6 [label="Rc6"]
+    tf [label="Twofish"]
+    menu -> network
+    menu -> file
+    file -> cipher [label="использует"]
+    rc6 -> cipher [arrowhead=empty]
+    tf -> cipher [arrowhead=empty]
+    {rank=sink; rc6; tf}
+  }
+  subgraph cluster_server {
+    graph [label="Сервер", fontname="DejaVu Sans", fontsize=13]
+    listener [label="Listener\nПриём TCP"]
+    session [label="Session\nTLS и HTTP"]
+    api [label="Api\nМаршруты и проверки"]
+    storage [label="Storage\nSQLite, Argon2id и файлы"]
+    listener -> session [label="создаёт"]
+    session -> api [label="рабочий пул"]
+    api -> storage
+  }
+  network -> session [dir=both, style=dashed, label="HTTPS"]
+}
