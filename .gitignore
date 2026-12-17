@@ -1,0 +1,13 @@
+/build*/
+/data/
+/tls/
+*.sqlite3*
+*.pem
+*.key
+*.crt
+*.tmp
+*.log
+*.o
+*.a
+/.idea/
+/.vscode/
