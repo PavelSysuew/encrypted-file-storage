@@ -11,3 +11,18 @@
 *.a
 /.idea/
 /.vscode/
+
+# Локальные настройки инструментов
+/.codex/
+/.claude/
+/.cursor/
+~$*
+.~lock.*\#
+
+# Публикуемые материалы курсового проекта
+/docs/*
+!/docs/REPORT_FINAL.pdf
+!/docs/На оценку 4.pdf
+!/docs/RC6.pdf
+!/docs/Twofish.pdf
+/docs.pdf
